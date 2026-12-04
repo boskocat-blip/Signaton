@@ -51,7 +51,7 @@ The main objectives are to:
 - tuneR
 - ggplot2
 - signal (R)
-- Librosa (planned from Week 5)
+- Librosa (optional; the mel filterbank and cepstrum are implemented from scratch in Week 5)
 
 **Development Tools**
 - Visual Studio Code
@@ -119,9 +119,18 @@ Files: `notebooks/vecka_03_fft_fonster_psd.ipynb`, `R/vecka_03_fft_psd.R`, `docs
 
 Files: `notebooks/vecka_04_filterdesign.ipynb`, `R/vecka_04_filter.R`, `docs/vecka_04_teori.md`, `reports/vecka_04_rapport.md`
 
-### Upcoming Work
+### Week 5 – STFT, Mel-Spectrograms and Cepstrum
 
-**Week 5:** STFT, mel-spectrograms and cepstral analysis.
+- Computed STFT spectrograms (Hann, 32 ms frames, 8 ms hop), verified COLA and perfect reconstruction with the inverse STFT.
+- Showed the time–frequency trade-off on a chirp: the narrowest peak occurs at N ≈ 2·fs/√k = 512.
+- Built a synthetic vowel ("a" → "i") with a pulse-train source and formant resonators, and visualised harmonics and formants.
+- Implemented a 40-band mel filterbank and log-mel spectrogram from scratch.
+- Used the cepstrum to estimate f0 (160 Hz) and liftering to recover the formant envelope.
+- Same experiments in R (own STFT, mel filterbank and cepstrum, ggplot2).
+
+Files: `notebooks/vecka_05_stft_mel_cepstrum.ipynb`, `R/vecka_05_stft_mel.R`, `docs/vecka_05_teori.md`, `reports/vecka_05_rapport.md`
+
+### Upcoming Work
 
 **Week 6:** Audio feature extraction (MFCC, RMS, ZCR) and data pipeline integration.
 
@@ -163,6 +172,7 @@ Run the notebook for a week first (it creates `data/test_signal_440hz.wav`), the
 source("R/vecka_02_sampling.R")
 source("R/vecka_03_fft_psd.R")
 source("R/vecka_04_filter.R")
+source("R/vecka_05_stft_mel.R")
 ```
 
 ## Documentation
@@ -177,9 +187,9 @@ The report template is available in `docs/fredagsrapport_mall.md` and the Git wo
 
 **Current stage:** Phase 1 – DSP Fundamentals & Data Pipeline
 
-**Completed:** Weeks 1–4
+**Completed:** Weeks 1–5
 
-**Next milestone:** Week 5 – STFT, Mel-Spectrograms and Cepstral Analysis
+**Next milestone:** Week 6 – Feature Extraction (MFCC, RMS, ZCR) and Data Pipeline
 
 ---
 
