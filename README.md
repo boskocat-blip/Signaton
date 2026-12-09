@@ -68,7 +68,8 @@ Signaton/
 ├── docs/              # Theory and project documentation
 ├── notebooks/         # Python experiments
 ├── R/                 # R scripts
-├── scripts/           # Supporting scripts
+├── scripts/           # Python modules (features.py: feature pipeline)
+├── outputs/           # Generated results, e.g. feature CSV (not committed)
 ├── figures/           # Generated figures (not committed)
 ├── reports/           # Weekly progress reports
 ├── requirements.txt   # Python dependencies
@@ -130,9 +131,19 @@ Files: `notebooks/vecka_04_filterdesign.ipynb`, `R/vecka_04_filter.R`, `docs/vec
 
 Files: `notebooks/vecka_05_stft_mel_cepstrum.ipynb`, `R/vecka_05_stft_mel.R`, `docs/vecka_05_teori.md`, `reports/vecka_05_rapport.md`
 
+### Week 6 – Feature Extraction and Data Pipeline (end of Phase 1)
+
+- Built a modular feature pipeline in `scripts/features.py`: WAV → pre-emphasis → 25 ms frames → RMS, ZCR → FFT → 40 mel filters → log → DCT → 13 MFCC → CSV.
+- Unit-tested every step against theory (RMS = A/√2, ZCR = 2f/fs, pre-emphasis gain, DCT energy preservation).
+- Ran the pipeline on a synthetic dataset (silence, noise, tone, vowels "a" and "i"), explored it with PCA and compared feature sets with a leave-one-out nearest-centroid classifier (MFCC only 55 %, RMS + ZCR 90 %, all 95 %).
+- Built a simple voice activity detector from RMS and ZCR (100 % frame accuracy on the test signal vs. 79 % with RMS only).
+- R reads the pipeline output (CSV), does statistics, PCA (`prcomp`) and the same classification, and recomputes RMS, ZCR and MFCC independently (identical to Python).
+
+Files: `scripts/features.py`, `notebooks/vecka_06_pipeline.ipynb`, `R/vecka_06_features.R`, `docs/vecka_06_teori.md`, `reports/vecka_06_rapport.md`
+
 ### Upcoming Work
 
-**Week 6:** Audio feature extraction (MFCC, RMS, ZCR) and data pipeline integration.
+**Phase 2 (Weeks 7–12):** Voice enhancement – traditional DSP (spectral subtraction, Wiener filter) vs. ML/AI models, with objective evaluation metrics.
 
 ## Running the Project
 
@@ -173,6 +184,7 @@ source("R/vecka_02_sampling.R")
 source("R/vecka_03_fft_psd.R")
 source("R/vecka_04_filter.R")
 source("R/vecka_05_stft_mel.R")
+source("R/vecka_06_features.R")   # kör vecka 6-notebooken först
 ```
 
 ## Documentation
@@ -185,11 +197,11 @@ The report template is available in `docs/fredagsrapport_mall.md` and the Git wo
 
 ## Project Status
 
-**Current stage:** Phase 1 – DSP Fundamentals & Data Pipeline
+**Current stage:** Phase 1 (DSP Fundamentals & Data Pipeline) completed – Phase 2 (Voice Enhancement) starts in Week 7
 
-**Completed:** Weeks 1–5
+**Completed:** Weeks 1–6 (Phase 1)
 
-**Next milestone:** Week 6 – Feature Extraction (MFCC, RMS, ZCR) and Data Pipeline
+**Next milestone:** Week 7 – Voice Enhancement Landscape (Phase 2)
 
 ---
 
