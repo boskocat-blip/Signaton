@@ -88,7 +88,7 @@ Vecka 7 (branch `vecka-07-landskap`), början på fas 2: omvärldsbevakning av r
 
 ## 8. Länkar och dokumentation
 
-**GitHub:** [Repo](https://github.com/boskocat-blip/Signaton) · PR: [klistra in länk till PR för vecka 6]
+**GitHub:** [Repo](https://github.com/boskocat-blip/Signaton) · PR: [#5 Vecka 6](https://github.com/boskocat-blip/Signaton/pull/5)
 
 **Notebooks:** [`notebooks/vecka_06_pipeline.ipynb`](../notebooks/vecka_06_pipeline.ipynb) · [`R/vecka_06_features.R`](../R/vecka_06_features.R) · [`scripts/features.py`](../scripts/features.py)
 
