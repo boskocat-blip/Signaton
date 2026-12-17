@@ -68,7 +68,7 @@ Signaton/
 ├── docs/              # Theory and project documentation
 ├── notebooks/         # Python experiments
 ├── R/                 # R scripts
-├── scripts/           # Python modules (features.py: feature pipeline)
+├── scripts/           # Python modules (features.py: feature pipeline, utvardering.py: enhancement test bed)
 ├── outputs/           # Generated results, e.g. feature CSV (not committed)
 ├── figures/           # Generated figures (not committed)
 ├── reports/           # Weekly progress reports
@@ -141,9 +141,20 @@ Files: `notebooks/vecka_05_stft_mel_cepstrum.ipynb`, `R/vecka_05_stft_mel.R`, `d
 
 Files: `scripts/features.py`, `notebooks/vecka_06_pipeline.ipynb`, `R/vecka_06_features.R`, `docs/vecka_06_teori.md`, `reports/vecka_06_rapport.md`
 
+### Week 7 – Voice Enhancement Landscape and Evaluation Test Bed (Phase 2)
+
+- Reviewed the voice enhancement landscape: traditional DSP (spectral subtraction, Wiener filter, MMSE-STSA, noise estimation) and ML/AI (RNNoise, DeepFilterNet, waveform, transformer and diffusion models), plus evaluation metrics.
+- Built a reusable test bed in `scripts/utvardering.py`: synthetic speech, three noise types (white, pink, babble), mixing at an exact SNR, and the metrics SNR, segmental SNR and SI-SDR.
+- Showed that white and pink noise are stationary while babble is not, the main weakness of traditional methods.
+- Ran 120 mixtures (SNR −5 to 10 dB): a fixed 300–3400 Hz bandpass filter makes speech worse (−2.9 dB SI-SDR), while oracle masks give the upper bound (IBM +11.6 dB, IRM +11.0 dB, ideal Wiener +12.0 dB).
+- Verified that resampling 16 → 48 → 16 kHz (needed for RNNoise and DeepFilterNet) is practically lossless (SI-SDR 38.6 dB).
+- R computes confidence intervals, plots the results and recomputes all three metrics independently (identical to Python).
+
+Files: `scripts/utvardering.py`, `notebooks/vecka_07_landskap_testbadd.ipynb`, `R/vecka_07_utvardering.R`, `docs/vecka_07_teori.md`, `reports/vecka_07_rapport.md`
+
 ### Upcoming Work
 
-**Phase 2 (Weeks 7–12):** Voice enhancement – traditional DSP (spectral subtraction, Wiener filter) vs. ML/AI models, with objective evaluation metrics.
+**Phase 2 (Weeks 8–12):** Spectral subtraction (week 8) and Wiener filter (week 9) from scratch, RNNoise and DeepFilterNet (week 10), evaluation with PESQ, STOI and statistics (week 11), and a mid-term summary (week 12).
 
 ## Running the Project
 
@@ -185,6 +196,7 @@ source("R/vecka_03_fft_psd.R")
 source("R/vecka_04_filter.R")
 source("R/vecka_05_stft_mel.R")
 source("R/vecka_06_features.R")   # kör vecka 6-notebooken först
+source("R/vecka_07_utvardering.R") # kör vecka 7-notebooken först
 ```
 
 ## Documentation
@@ -197,11 +209,11 @@ The report template is available in `docs/fredagsrapport_mall.md` and the Git wo
 
 ## Project Status
 
-**Current stage:** Phase 1 (DSP Fundamentals & Data Pipeline) completed – Phase 2 (Voice Enhancement) starts in Week 7
+**Current stage:** Phase 2 – Voice Enhancement: Traditional vs. ML/AI (Weeks 7–12)
 
-**Completed:** Weeks 1–6 (Phase 1)
+**Completed:** Weeks 1–7 (Phase 1 and Week 7 of Phase 2)
 
-**Next milestone:** Week 7 – Voice Enhancement Landscape (Phase 2)
+**Next milestone:** Week 8 – Spectral Subtraction from Scratch (Python + R)
 
 ---
 
