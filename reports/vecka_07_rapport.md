@@ -84,7 +84,7 @@ Vecka 8 (branch `vecka-08-spectral-subtraction`): implementera spectral subtract
 
 ## 8. Länkar och dokumentation
 
-**GitHub:** [Repo](https://github.com/boskocat-blip/Signaton) · PR: [klistra in länk till PR för vecka 7]
+**GitHub:** [Repo](https://github.com/boskocat-blip/Signaton) · PR: [#6 Vecka 7](https://github.com/boskocat-blip/Signaton/pull/6)
 
 **Notebooks:** [`notebooks/vecka_07_landskap_testbadd.ipynb`](../notebooks/vecka_07_landskap_testbadd.ipynb) · [`R/vecka_07_utvardering.R`](../R/vecka_07_utvardering.R) · [`scripts/utvardering.py`](../scripts/utvardering.py)
 
