@@ -68,7 +68,7 @@ Signaton/
 ├── docs/              # Theory and project documentation
 ├── notebooks/         # Python experiments
 ├── R/                 # R scripts
-├── scripts/           # Python modules (features.py: feature pipeline, utvardering.py: enhancement test bed)
+├── scripts/           # Python modules (features.py: feature pipeline, utvardering.py: enhancement test bed, spektral_subtraktion.py)
 ├── outputs/           # Generated results, e.g. feature CSV (not committed)
 ├── figures/           # Generated figures (not committed)
 ├── reports/           # Weekly progress reports
@@ -152,9 +152,19 @@ Files: `scripts/features.py`, `notebooks/vecka_06_pipeline.ipynb`, `R/vecka_06_f
 
 Files: `scripts/utvardering.py`, `notebooks/vecka_07_landskap_testbadd.ipynb`, `R/vecka_07_utvardering.R`, `docs/vecka_07_teori.md`, `reports/vecka_07_rapport.md`
 
+### Week 8 – Spectral Subtraction from Scratch (Python + R)
+
+- Implemented power spectral subtraction with over-subtraction (α) and a spectral floor (β) in `scripts/spektral_subtraktion.py`, using a hand-written STFT/ISTFT (weighted overlap-add, exact reconstruction).
+- Compared three noise estimates: the first 0.1 s, the 20 % quietest frames (a simple VAD) and the true noise (oracle).
+- Derived and confirmed that the share of musical-noise peaks in speech pauses is e^(−(α+1)) for white noise.
+- On the week 7 test bed (α = 3, β = 0.01): +5.0 dB SI-SDR with the initial-silence estimate (white 8.0, pink 5.3, babble 1.6 dB), compared with +12.0 dB for the ideal Wiener mask.
+- Re-implemented the whole method in R from scratch; R and Python give the same output signal (max difference ≈ 5·10⁻¹³).
+
+Files: `scripts/spektral_subtraktion.py`, `notebooks/vecka_08_spectral_subtraction.ipynb`, `R/vecka_08_spectral_subtraction.R`, `docs/vecka_08_teori.md`, `reports/vecka_08_rapport.md`
+
 ### Upcoming Work
 
-**Phase 2 (Weeks 8–12):** Spectral subtraction (week 8) and Wiener filter (week 9) from scratch, RNNoise and DeepFilterNet (week 10), evaluation with PESQ, STOI and statistics (week 11), and a mid-term summary (week 12).
+**Phase 2 (Weeks 9–12):** Wiener filter and A/B comparison with spectral subtraction (week 9), RNNoise and DeepFilterNet (week 10), evaluation with PESQ, STOI and statistics (week 11), and a mid-term summary (week 12).
 
 ## Running the Project
 
@@ -197,6 +207,7 @@ source("R/vecka_04_filter.R")
 source("R/vecka_05_stft_mel.R")
 source("R/vecka_06_features.R")   # kör vecka 6-notebooken först
 source("R/vecka_07_utvardering.R") # kör vecka 7-notebooken först
+source("R/vecka_08_spectral_subtraction.R") # kör vecka 8-notebooken först
 ```
 
 ## Documentation
@@ -211,9 +222,9 @@ The report template is available in `docs/fredagsrapport_mall.md` and the Git wo
 
 **Current stage:** Phase 2 – Voice Enhancement: Traditional vs. ML/AI (Weeks 7–12)
 
-**Completed:** Weeks 1–7 (Phase 1 and Week 7 of Phase 2)
+**Completed:** Weeks 1–8 (Phase 1 and Weeks 7–8 of Phase 2)
 
-**Next milestone:** Week 8 – Spectral Subtraction from Scratch (Python + R)
+**Next milestone:** Week 9 – Wiener Filter and Comparison with Spectral Subtraction
 
 ---
 
