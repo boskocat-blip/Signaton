@@ -81,7 +81,7 @@ Vecka 9 (branch `vecka-09-wiener`): implementera Wiener-filter med decision-dire
 
 ## 8. Länkar och dokumentation
 
-**GitHub:** [Repo](https://github.com/boskocat-blip/Signaton) · PR: [klistra in länk till PR för vecka 8]
+**GitHub:** [Repo](https://github.com/boskocat-blip/Signaton) · PR: [#7 Vecka 8](https://github.com/boskocat-blip/Signaton/pull/7)
 
 **Notebooks:** [`notebooks/vecka_08_spectral_subtraction.ipynb`](../notebooks/vecka_08_spectral_subtraction.ipynb) · [`R/vecka_08_spectral_subtraction.R`](../R/vecka_08_spectral_subtraction.R) · [`scripts/spektral_subtraktion.py`](../scripts/spektral_subtraktion.py)
 
